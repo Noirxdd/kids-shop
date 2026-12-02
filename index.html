@@ -773,25 +773,36 @@
       document.getElementById("headerIg").href = SHOP_CONFIG.instagramUrl;
       document.getElementById("mobIg").href = SHOP_CONFIG.instagramUrl;
 
-      // Пробуем загрузить товары из серверного API (/api/products)
+      // Загружаем товары из Supabase через серверный API Vercel
       try {
         const res = await fetch("/api/products");
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.products) && data.products.length > 0) {
-            state.products = data.products;
-            document.getElementById("storageModeBadge").textContent = "🟢 Синхронизировано с Cloudflare KV";
-          } else {
-            document.getElementById("storageModeBadge").textContent = "🟡 KV пуст (показан стартовый каталог)";
-          }
+
+        if (!res.ok) {
+          throw new Error("Ошибка загрузки каталога");
         }
+
+        const data = await res.json();
+
+        if (Array.isArray(data.products) && data.products.length > 0) {
+          state.products = data.products;
+          document.getElementById("storageModeBadge").textContent =
+            "🟢 Синхронизировано с Supabase";
+        } else {
+          document.getElementById("storageModeBadge").textContent =
+            "🟡 Каталог Supabase пуст";
+        }
+
       } catch (e) {
-        // Локальный предпросмотр без бэкенда — берем из localStorage если есть
         const localSaved = localStorage.getItem("kids_shop_products");
+
         if (localSaved) {
-          try { state.products = JSON.parse(localSaved); } catch (_) {}
+          try {
+            state.products = JSON.parse(localSaved);
+          } catch (_) {}
         }
-        document.getElementById("storageModeBadge").textContent = "🟠 Локальный режим (загрузите на Cloudflare Pages)";
+
+        document.getElementById("storageModeBadge").textContent =
+          "🟠 Локальный режим";
       }
 
       renderCategories();
