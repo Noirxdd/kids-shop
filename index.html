@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kid's Shop — Волшебный мир 3D игрушек</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sky: #eef4ff;
+      --primary: #7c3aed;
+      --pink: #ec4899;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      overflow-x: hidden;
+      width: 100%;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0e7ff 38%, #fae8ff 72%, #fef3c7 100%);
+      color: #1e1b4b;
+    }
+
+    /* Animated Toy Bear Running Across Meadow */
+    @keyframes bearRunAcross {
+      0% { transform: translateX(-140px) scaleX(1); }
+      46% { transform: translateX(calc(100vw + 40px)) scaleX(1); }
+      50% { transform: translateX(calc(100vw + 40px)) scaleX(-1); }
+      96% { transform: translateX(-140px) scaleX(-1); }
+      100% { transform: translateX(-140px) scaleX(1); }
+    }
+    @keyframes bearHop {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-14px) rotate(5deg); }
+    }
+    @keyframes sunSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes noteFloat {
+      0% { transform: translateY(0) scale(0.8) rotate(-10deg); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-55px) scale(1.2) rotate(15deg); opacity: 0; }
+    }
+    .bear-runner-track {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      width: 140px;
+      z-index: 25;
+      animation: bearRunAcross 18s linear infinite;
+      cursor: pointer;
+    }
+    .bear-runner-track:hover {
+      animation-play-state: paused;
+    }
+    .bear-body-hop {
+      animation: bearHop 0.42s ease-in-out infinite;
+    }
+    .sun-rays {
+      animation: sunSpin 28s linear infinite;
+    }
+    .music-note-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 20px;
+      animation: noteFloat 1.4s ease-out forwards;
+    }
+    h1, h2, h3, .font-display { font-family: 'Fredoka', 'Nunito', sans-serif; }
+
+    /* Claymorphism 3D Cards */
+    .clay-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 14px 30px -10px rgba(99, 102, 241, 0.18),
+        inset 0 -6px 12px rgba(99, 102, 241, 0.08),
+        inset 0 6px 12px rgba(255, 255, 255, 0.95);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+    }
+    .clay-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow:
+        0 22px 40px -12px rgba(124, 58, 237, 0.26),
+        inset 0 -6px 12px rgba(124, 58, 237, 0.1),
+        inset 0 6px 12px rgba(255, 255, 255, 1);
+    }
+    .clay-btn {
+      border-radius: 9999px;
+      box-shadow:
+        0 8px 18px -4px rgba(124, 58, 237, 0.35),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.15),
+        inset 0 3px 6px rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.18s ease;
+    }
+    .clay-btn:active { transform: scale(0.94); }
+    .clay-pill {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.12), inset 0 -2px 5px rgba(79, 70, 229, 0.08);
+    }
+
+    /* Floating & Wiggle Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(8px) rotate(-2deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(-420px) scale(1.15); opacity: 0; }
+    }
+    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+    .animate-float-rev { animation: floatReverse 5.2s ease-in-out infinite; }
+    .animate-pulse-soft { animation: pulseGlow 2.6s ease-in-out infinite; }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* Interactive Bubbles */
+    .soap-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(196,181,253,0.35) 55%, rgba(244,114,182,0.45));
+      border: 1.5px solid rgba(255,255,255,0.85);
+      box-shadow: inset 0 0 12px rgba(255,255,255,0.8), 0 6px 14px rgba(139,92,246,0.18);
+      cursor: pointer;
+      animation: bubbleRise linear forwards;
+      z-index: 15;
+    }
+
+    /* Hide scrollbar for category strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-24 md:pb-10">
+
+  <!-- TOP MARQUEE -->
+  <div class="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-amber-500 text-white text-xs sm:text-sm font-extrabold py-2 overflow-hidden select-none">
+    <div class="marquee-track gap-10" id="marqueeContent">
+      <span>🚀 БЕСПЛАТНАЯ ДОСТАВКА ОТ 15 000 ₸</span>
+      <span>🎁 ПОДАРОЧНАЯ УПАКОВКА К КАЖДОЙ ИГРУШКЕ</span>
+      <span>✨ СКИДКА 10% ПО ПРОМОКОДУ KIDS10</span>
+      <span>🧸 ТОЛЬКО БЕЗОПАСНЫЕ ГИПОАЛЛЕРГЕННЫЕ МАТЕРИАЛЫ</span>
+      <span>🚀 БЕСПЛАТНАЯ ДОСТАВКА ОТ 15 000 ₸</span>
+      <span>🎁 ПОДАРОЧНАЯ УПАКОВКА К КАЖДОЙ ИГРУШКЕ</span>
+      <span>✨ СКИДКА 10% ПО ПРОМОКОДУ KIDS10</span>
+      <span>🧸 ТОЛЬКО БЕЗОПАСНЫЕ ГИПОАЛЛЕРГЕННЫЕ МАТЕРИАЛЫ</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+    <div class="max-w-7xl mx-auto clay-pill rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Logo -->
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center text-white text-xl shadow-md group-hover:rotate-12 transition-transform">
+          🧸
+        </div>
+        <div>
+          <div class="font-display font-bold text-lg sm:text-xl leading-none bg-gradient-to-r from-violet-700 to-pink-600 bg-clip-text text-transparent">
+            Kid's Shop
+          </div>
+          <div class="text-[10px] sm:text-xs font-bold text-indigo-400 tracking-wide" data-i18n="tagline">3D Мир Игрушек</div>
+        </div>
+      </button>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Language Toggle -->
+        <div class="flex items-center bg-indigo-100/80 rounded-full p-0.5 text-xs font-extrabold">
+          <button id="langRu" onclick="setLang('ru')" class="px-2.5 py-1 rounded-full bg-white text-violet-700 shadow-sm transition">RU</button>
+          <button id="langKz" onclick="setLang('kz')" class="px-2.5 py-1 rounded-full text-indigo-500 hover:text-violet-700 transition">ҚАЗ</button>
+        </div>
+
+        <!-- Kids Music Toggle -->
+        <button onclick="toggleMusic()" id="musicBtn" title="Детская музыка" class="px-2.5 sm:px-3 h-9 rounded-full bg-amber-300 hover:bg-amber-400 text-indigo-950 flex items-center justify-center gap-1 text-xs font-black shadow-sm border border-white transition">
+          <span id="musicIcon">🎵</span>
+          <span class="hidden sm:inline" data-i18n="musicBtn">Музыка</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button onclick="toggleSound()" id="soundBtn" title="Звуки" class="w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center text-base shadow-sm border border-indigo-100">
+          🔊
+        </button>
+
+        <!-- Admin Button -->
+        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-extrabold hover:bg-slate-800 transition flex items-center gap-1 shadow-sm">
+          <span>⚙️</span>
+          <span class="hidden sm:inline" data-i18n="adminBtn">Админ</span>
+        </button>
+
+        <!-- Desktop Socials -->
+        <a id="headerWa" href="#" target="_blank" class="hidden md:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm transition">
+          <span>💬</span> WhatsApp
+        </a>
+        <a id="headerIg" href="#" target="_blank" class="hidden md:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-500 to-amber-500 hover:opacity-95 text-white text-xs font-extrabold shadow-sm transition">
+          <span>📸</span> Instagram
+        </a>
+
+        <!-- Cart Button -->
+        <button onclick="toggleCart(true)" class="relative px-3.5 py-2 rounded-full bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-md transition">
+          <span>🛒</span>
+          <span class="hidden sm:inline" data-i18n="cart">Корзина</span>
+          <span id="cartBadge" class="bg-amber-400 text-indigo-950 text-[11px] font-black px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CATALOG VIEW -->
+  <main id="catalogView" class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- HERO 3D MEADOW & RUNNING BEAR SCENE -->
+    <section id="heroScene" class="relative rounded-[32px] sm:rounded-[40px] p-5 sm:p-10 pb-20 sm:pb-24 mb-8 overflow-hidden border-4 border-white shadow-2xl"
+      style="background: linear-gradient(180deg, #38bdf8 0%, #93c5fd 42%, #ddd6fe 76%, #fef08a 100%);">
+
+      <!-- Smiling 3D Sun -->
+      <div class="absolute -top-6 -right-6 sm:top-4 sm:right-6 w-24 h-24 sm:w-32 sm:h-32 pointer-events-none select-none opacity-95">
+        <div class="w-full h-full rounded-full bg-amber-300/40 blur-xl absolute"></div>
+        <div class="sun-rays text-6xl sm:text-7xl flex items-center justify-center w-full h-full">🌞</div>
+      </div>
+
+      <!-- Pastel Rainbow Arc -->
+      <svg class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[760px] sm:w-[1050px] h-[340px] opacity-65 pointer-events-none select-none" viewBox="0 0 800 350" fill="none">
+        <path d="M50 350 C 50 100, 750 100, 750 350" stroke="#f472b6" stroke-width="26" stroke-linecap="round"/>
+        <path d="M80 350 C 80 130, 720 130, 720 350" stroke="#fbbf24" stroke-width="26" stroke-linecap="round"/>
+        <path d="M110 350 C 110 160, 690 160, 690 350" stroke="#34d399" stroke-width="26" stroke-linecap="round"/>
+        <path d="M140 350 C 140 190, 660 190, 660 350" stroke="#60a5fa" stroke-width="26" stroke-linecap="round"/>
+        <path d="M170 350 C 170 220, 630 220, 630 350" stroke="#a78bfa" stroke-width="26" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Floating Clouds & Balloons -->
+      <div class="absolute top-3 left-6 text-4xl sm:text-6xl opacity-90 animate-float pointer-events-none select-none">☁️</div>
+      <div class="absolute top-10 left-1/2 text-3xl sm:text-5xl opacity-80 animate-float-rev pointer-events-none select-none">🎈</div>
+      <div class="absolute top-6 right-28 text-3xl sm:text-5xl opacity-85 animate-float pointer-events-none select-none">☁️</div>
+
+      <!-- Green 3D Meadow Hills at Bottom -->
+      <div class="absolute bottom-0 left-0 right-0 h-16 sm:h-20 pointer-events-none select-none overflow-hidden">
+        <div class="absolute -bottom-10 -left-10 w-[65%] h-24 rounded-t-full bg-gradient-to-t from-emerald-500 to-lime-300 border-t-4 border-white/60"></div>
+        <div class="absolute -bottom-12 -right-10 w-[65%] h-24 rounded-t-full bg-gradient-to-t from-teal-500 to-emerald-300 border-t-4 border-white/60"></div>
+        <div class="absolute bottom-2 left-12 text-lg">🌸</div>
+        <div class="absolute bottom-3 left-1/3 text-base">🌼</div>
+        <div class="absolute bottom-2 right-1/4 text-lg">🌷</div>
+        <div class="absolute bottom-3 right-12 text-base">🍄</div>
+      </div>
+
+      <!-- RUNNING PLUSH TEDDY BEAR WITH BALLOON -->
+      <div onclick="bearClicked(event)" title="Нажми на Мишку!" class="bear-runner-track select-none">
+        <div class="bear-body-hop flex items-end gap-1 drop-shadow-lg">
+          <div class="relative">
+            <!-- Cute 3D SVG Plush Bear -->
+            <svg width="78" height="78" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ears -->
+              <circle cx="34" cy="28" r="15" fill="#b45309"/>
+              <circle cx="34" cy="28" r="8" fill="#fcd34d"/>
+              <circle cx="86" cy="28" r="15" fill="#b45309"/>
+              <circle cx="86" cy="28" r="8" fill="#fcd34d"/>
+              <!-- Body -->
+              <ellipse cx="60" cy="84" rx="28" ry="24" fill="#d97706"/>
+              <ellipse cx="60" cy="85" rx="17" ry="15" fill="#fde68a"/>
+              <!-- Scarf -->
+              <path d="M38 64 Q60 74 82 64" stroke="#ec4899" stroke-width="9" stroke-linecap="round"/>
+              <!-- Head -->
+              <circle cx="60" cy="44" r="27" fill="#d97706"/>
+              <!-- Muzzle -->
+              <ellipse cx="60" cy="51" rx="13" ry="10" fill="#fef3c7"/>
+              <ellipse cx="60" cy="47" rx="5" ry="3.5" fill="#451a03"/>
+              <!-- Eyes & Blush -->
+              <circle cx="49" cy="40" r="3.5" fill="#1e1b4b"/>
+              <circle cx="71" cy="40" r="3.5" fill="#1e1b4b"/>
+              <circle cx="50" cy="39" r="1.2" fill="#ffffff"/>
+              <circle cx="72" cy="39" r="1.2" fill="#ffffff"/>
+              <circle cx="42" cy="48" r="4.5" fill="#fb7185" opacity="0.6"/>
+              <circle cx="78" cy="48" r="4.5" fill="#fb7185" opacity="0.6"/>
+              <!-- Running Paws -->
+              <ellipse cx="32" cy="78" rx="9" ry="7" transform="rotate(-25 32 78)" fill="#b45309"/>
+              <ellipse cx="88" cy="74" rx="9" ry="7" transform="rotate(25 88 74)" fill="#b45309"/>
+              <ellipse cx="45" cy="106" rx="10" ry="7" fill="#92400e"/>
+              <ellipse cx="75" cy="103" rx="10" ry="7" fill="#92400e"/>
+            </svg>
+          </div>
+          <span class="text-2xl -ml-3 mb-10 animate-bounce">🎈</span>
+        </div>
+      </div>
+
+      <div class="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 text-violet-700 text-xs sm:text-sm font-extrabold mb-3 shadow-sm">
+            <span>🌈</span>
+            <span data-i18n="heroBadge">Новая коллекция 3D игрушек</span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-indigo-950 leading-tight mb-3 break-words" data-i18n="heroTitle">
+            Остров добрых игрушек для яркого детства!
+          </h1>
+          <p class="text-sm sm:text-base text-indigo-900/80 font-semibold mb-5 max-w-xl mx-auto lg:mx-0" data-i18n="heroSubtitle">
+            Плюшевые друзья, умные роботы, конструкторы и машинки. Нажимай на персонажей, лопай пузыри и выбирай лучший подарок!
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+            <button onclick="scrollToCatalog()" class="clay-btn px-6 py-3 bg-gradient-to-r from-violet-600 to-pink-500 text-white font-extrabold text-sm sm:text-base flex items-center gap-2">
+              <span>🚀</span>
+              <span data-i18n="btnCatalog">Смотреть игрушки</span>
+            </button>
+            <button onclick="triggerMagicConfetti()" class="clay-btn px-5 py-3 bg-white text-violet-700 font-extrabold text-sm sm:text-base flex items-center gap-2">
+              <span>🪄</span>
+              <span data-i18n="btnMagic">Магия игрушек!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D Island Characters -->
+        <div class="lg:col-span-6 relative min-h-[250px] sm:min-h-[300px] flex items-center justify-center">
+          <!-- Island Base -->
+          <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-b from-emerald-300 via-teal-400 to-indigo-500 opacity-30 blur-2xl absolute"></div>
+
+          <div class="relative grid grid-cols-3 gap-3 sm:gap-5 w-full max-w-md">
+            <!-- Character 1: Dino -->
+            <button onclick="pokeCharacter(this, 'Ррр-мяу! Дино дарит улыбку! 🦖')" class="clay-card p-3 sm:p-4 flex flex-col items-center text-center animate-float cursor-pointer group">
+              <div class="text-4xl sm:text-6xl mb-1 group-hover:scale-125 transition-transform">🦖</div>
+              <span class="text-[11px] sm:text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full" data-i18n="islDino">Дино-парк</span>
+            </button>
+
+            <!-- Character 2: Unicorn -->
+            <button onclick="pokeCharacter(this, 'Волшебство активировано! ✨🦄')" class="clay-card p-3 sm:p-4 flex flex-col items-center text-center animate-float-rev cursor-pointer group -mt-4">
+              <div class="text-4xl sm:text-6xl mb-1 group-hover:scale-125 transition-transform">🦄</div>
+              <span class="text-[11px] sm:text-xs font-extrabold text-pink-700 bg-pink-100 px-2.5 py-0.5 rounded-full" data-i18n="islPlush">Плюш</span>
+            </button>
+
+            <!-- Character 3: Robot -->
+            <button onclick="pokeCharacter(this, 'Бип-боп! К игре готов! 🤖')" class="clay-card p-3 sm:p-4 flex flex-col items-center text-center animate-float cursor-pointer group">
+              <div class="text-4xl sm:text-6xl mb-1 group-hover:scale-125 transition-transform">🤖</div>
+              <span class="text-[11px] sm:text-xs font-extrabold text-violet-700 bg-violet-100 px-2.5 py-0.5 rounded-full" data-i18n="islRobots">Роботы</span>
+            </button>
+
+            <!-- Mini Claw Machine Banner -->
+            <div class="col-span-3 clay-card p-3.5 sm:p-4 flex items-center justify-between gap-3 bg-white/95">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl animate-pulse-soft">🕹️</div>
+                <div class="text-left">
+                  <div class="font-extrabold text-xs sm:text-sm text-indigo-950" data-i18n="clawTitle">Волшебный Кран-сюрприз</div>
+                  <div class="text-[11px] text-indigo-500 font-bold" data-i18n="clawSub">Поймай промокод на скидку 10%!</div>
+                </div>
+              </div>
+              <button onclick="playClawGame()" class="clay-btn px-4 py-2 bg-amber-400 hover:bg-amber-500 text-indigo-950 font-black text-xs sm:text-sm whitespace-nowrap" data-i18n="clawBtn">
+                Поймать!
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG CONTROLS: SEARCH, CATEGORIES & MOBILE GRID TOGGLE -->
+    <section id="catalogSection" class="mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950" data-i18n="catalogTitle">Каталог игрушек</h2>
+          <p class="text-xs sm:text-sm text-indigo-500 font-bold" id="catalogCounter">20 товаров в наличии</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Search Input -->
+          <div class="relative flex-1 sm:w-64">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-indigo-400 text-sm">🔍</span>
+            <input id="searchInput" oninput="renderCatalog()" type="text" placeholder="Поиск игрушки..."
+              class="w-full pl-9 pr-4 py-2.5 rounded-full bg-white/90 border border-indigo-100 text-sm font-bold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-violet-400 shadow-sm" />
+          </div>
+
+          <!-- Mobile Grid Switcher -->
+          <button onclick="toggleMobileGrid()" id="gridToggleBtn" class="sm:hidden px-3 py-2.5 rounded-full bg-white border border-indigo-100 text-xs font-extrabold text-violet-700 shadow-sm whitespace-nowrap">
+            2 в ряд
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- PRODUCTS GRID -->
+    <section id="productsGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+      <!-- Product Cards Injected by JS -->
+    </section>
+
+  </main>
+
+  <!-- PRODUCT DETAIL PAGE (ANIMATED VIEW) -->
+  <section id="productDetailView" class="hidden max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 animate-pop">
+    <button onclick="goHome()" class="clay-btn inline-flex items-center gap-2 px-5 py-2.5 bg-white text-indigo-950 font-extrabold text-sm mb-5">
+      <span>←</span>
+      <span data-i18n="backToCatalog">Назад в каталог</span>
+    </button>
+
+    <div id="productDetailContent" class="clay-card p-4 sm:p-8">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- CART DRAWER -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-indigo-950/40 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-indigo-50 flex items-center justify-between bg-gradient-to-r from-violet-50 to-pink-50">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🛒</span>
+        <h3 class="font-display text-xl font-bold text-indigo-950" data-i18n="cartTitle">Ваша корзина</h3>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-white text-indigo-900 font-black shadow-sm flex items-center justify-center">✕</button>
+    </div>
+
+    <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 space-y-3">
+      <!-- Cart Items -->
+    </div>
+
+    <!-- Promo & Checkout -->
+    <div class="p-5 border-t border-indigo-100 bg-indigo-50/50 space-y-3">
+      <div class="flex gap-2">
+        <input id="promoInput" type="text" placeholder="Промокод (KIDS10)" class="flex-1 px-3.5 py-2 rounded-full bg-white border border-indigo-200 text-xs font-extrabold uppercase focus:outline-none" />
+        <button onclick="applyPromo()" class="px-4 py-2 rounded-full bg-violet-600 text-white text-xs font-extrabold" data-i18n="applyBtn">ОК</button>
+      </div>
+      <div id="promoStatus" class="text-xs font-bold text-emerald-600 hidden"></div>
+
+      <div class="flex items-center justify-between text-base font-black text-indigo-950 pt-1">
+        <span data-i18n="totalLabel">Итого:</span>
+        <span id="cartTotalSum" class="text-xl text-violet-700">0 ₸</span>
+      </div>
+
+      <button onclick="checkoutWhatsApp()" class="w-full clay-btn py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm sm:text-base flex items-center justify-center gap-2">
+        <span>💬</span>
+        <span data-i18n="orderWaBtn">Оформить заказ в WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div id="adminModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
+      <!-- Admin Header -->
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">⚙️</span>
+          <div>
+            <h3 class="font-display font-bold text-lg leading-none">Админ-панель Kid's Shop</h3>
+            <span id="storageModeBadge" class="text-[11px] text-emerald-400 font-bold">Подключение к Cloudflare KV...</span>
+          </div>
+        </div>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+      </div>
+
+      <!-- Step 1: Password Screen -->
+      <div id="adminLoginScreen" class="p-8 text-center max-w-sm mx-auto my-auto space-y-4">
+        <div class="text-5xl">🔐</div>
+        <h4 class="font-display text-xl font-bold text-slate-900">Вход для владельца</h4>
+        <p class="text-xs text-slate-500 font-semibold">Введите пароль администратора для редактирования цен, товаров и фотографий. (По умолчанию: <code class="bg-slate-100 px-1.5 py-0.5 rounded">admin123</code>)</p>
+        <input id="adminPasswordInput" type="password" placeholder="Пароль администратора" onkeydown="if(event.key==='Enter') verifyAdminLogin()"
+          class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        <div id="adminLoginError" class="text-xs font-bold text-rose-600 hidden"></div>
+        <button onclick="verifyAdminLogin()" class="w-full py-3 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-sm shadow-md">
+          Войти в управление
+        </button>
+      </div>
+
+      <!-- Step 2: Dashboard Screen -->
+      <div id="adminDashboardScreen" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+        <!-- Top Actions Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <div class="text-xs font-bold text-slate-600">
+            Всего товаров: <span id="adminTotalCount" class="text-slate-900 font-black">0</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openProductForm()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm">
+              + Добавить товар
+            </button>
+            <button onclick="saveAllToCloud()" id="saveCloudBtn" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold shadow-sm">
+              ☁️ Сохранить на сайт
+            </button>
+          </div>
+        </div>
+
+        <!-- Add / Edit Form (Hidden by default) -->
+        <div id="adminProductFormBox" class="hidden bg-violet-50/70 border border-violet-200 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 id="adminFormTitle" class="font-display font-bold text-base text-violet-950">Новый товар</h4>
+            <button onclick="closeProductForm()" class="text-xs font-bold text-slate-500 hover:text-slate-800">Отмена</button>
+          </div>
+
+          <input type="hidden" id="editProductId" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Название (Русский) *</label>
+              <input id="fNameRu" type="text" placeholder="Плюшевый Мишка" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Атауы (Қазақша) *</label>
+              <input id="fNameKz" type="text" placeholder="Жұмсақ Аю" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Цена (₸) *</label>
+              <input id="fPrice" type="number" placeholder="12500" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Старая цена (если есть скидка)</label>
+              <input id="fOldPrice" type="number" placeholder="15000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Категория</label>
+              <select id="fCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+                <option value="plush">Плюшевые / Жұмсақ</option>
+                <option value="robots">Роботы / Роботтар</option>
+                <option value="cars">Машинки / Көліктер</option>
+                <option value="constructors">Конструкторы / Конструкторлар</option>
+                <option value="dolls">Куклы / Қуыршақтар</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Возраст и Бейдж</label>
+              <div class="flex gap-2">
+                <input id="fAge" type="text" placeholder="3+" class="w-1/3 px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
+                <input id="fBadge" type="text" placeholder="ХИТ / NEW" class="w-2/3 px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Image URL or File Upload -->
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+            <label class="block text-[11px] font-extrabold text-slate-700">Картинка товара (ссылка URL, загрузка файла с устройства или Эмодзи)</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="fImage" type="text" placeholder="https://... или 🧸" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+              <label class="px-3.5 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs font-extrabold cursor-pointer text-center">
+                📁 Загрузить фото
+                <input type="file" accept="image/*" onchange="handleAdminImageUpload(event)" class="hidden" />
+              </label>
+            </div>
+            <p class="text-[11px] text-slate-400 font-semibold">Совет: можно вставить прямую ссылку на фото или выбрать файл с телефона/ПК (автоматически сожмётся).</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Описание (Русский)</label>
+              <textarea id="fDescRu" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Сипаттамасы (Қазақша)</label>
+              <textarea id="fDescKz" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white"></textarea>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2">
+            <button onclick="saveProductFromForm()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold shadow-sm">
+              Готово (применить к списку)
+            </button>
+          </div>
+        </div>
+
+        <!-- Products Table in Admin -->
+        <div id="adminProductsList" class="space-y-2.5">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-indigo-100 px-3 py-2 flex items-center justify-around shadow-[0_-8px_24px_rgba(79,70,229,0.12)]">
+    <button onclick="goHome()" class="flex flex-col items-center text-indigo-900 text-[10px] font-extrabold">
+      <span class="text-lg">🏠</span>
+      <span data-i18n="navHome">Главная</span>
+    </button>
+    <a id="mobIg" href="#" target="_blank" class="flex flex-col items-center text-pink-600 text-[10px] font-extrabold">
+      <span class="text-lg">📸</span>
+      <span>Instagram</span>
+    </a>
+    <a id="mobWa" href="#" target="_blank" class="flex flex-col items-center -mt-6">
+      <div class="w-13 h-13 w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg border-4 border-white">
+        💬
+      </div>
+      <span class="text-[10px] font-black text-emerald-700 mt-0.5">WhatsApp</span>
+    </a>
+    <button onclick="openAdminModal()" class="flex flex-col items-center text-slate-700 text-[10px] font-extrabold">
+      <span class="text-lg">⚙️</span>
+      <span data-i18n="adminBtn">Админ</span>
+    </button>
+    <button onclick="toggleCart(true)" class="relative flex flex-col items-center text-violet-700 text-[10px] font-extrabold">
+      <span class="text-lg">🛒</span>
+      <span data-i18n="cart">Корзина</span>
+      <span id="mobCartBadge" class="absolute -top-1 -right-2 bg-amber-400 text-indigo-950 text-[10px] font-black px-1.5 rounded-full">0</span>
+    </button>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toastText" class="px-5 py-2.5 rounded-full bg-indigo-950 text-white text-xs sm:text-sm font-extrabold shadow-xl whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. БАЗОВЫЕ НАСТРОЙКИ МАГАЗИНА (МОЖНО МЕНЯТЬ)
+    // ==========================================
+    const SHOP_CONFIG = {
+      shopName: "Kid's Shop",
+      whatsappPhone: "77001234567", // Номер без +
+      instagramUrl: "https://instagram.com/",
+      currency: "₸"
+    };
+
+    // ==========================================
+    // 2. СТАРТОВЫЙ КАТАЛОГ (20 ТОВАРОВ RU / KZ)
+    // ==========================================
+    const DEFAULT_PRODUCTS = [
+      { id: 1, category: "plush", age: "1+", badge: "ХИТ", price: 8900, oldPrice: 11000, image: "🦄", name: { ru: "Радужный Единорог «Облачко»", kz: "Кемпірқосақ Жалғызмүйіз «Бұлт»" }, desc: { ru: "Нежнейший плюшевый единорог с переливающимся рогом. Гипоаллергенный наполнитель, высота 40 см.", kz: "Жарқыраған мүйізі бар өте жұмсақ жалғызмүйіз. Гипоаллергенді толтырғыш, биіктігі 40 см." } },
+      { id: 2, category: "robots", age: "5+", badge: "NEW", price: 18500, oldPrice: 22000, image: "🤖", name: { ru: "Умный Робот-Танцор «Бип-Боп»", kz: "Ақылды Биші-Робот «Бип-Боп»" }, desc: { ru: "Танцует под музыку, светится LED-глазами и реагирует на хлопки в ладоши.", kz: "Музыкаға билейді, LED-көздері жанады және қол шапалақтауға жауап береді." } },
+      { id: 3, category: "cars", age: "3+", badge: "ХИТ", price: 14200, oldPrice: null, image: "🏎️", name: { ru: "Дрифт-болид «Молния Turbo»", kz: "Дрифт-болид «Найзағай Turbo»" }, desc: { ru: "Радиоуправляемая машинка с полным приводом, мягкими резиновыми колесами и подсветкой фар.", kz: "Толық жетекті радиомен басқарылатын көлік, жұмсақ резеңке дөңгелектері және жарық шамдары бар." } },
+      { id: 4, category: "constructors", age: "6+", badge: "", price: 16900, oldPrice: 19500, image: "🏰", name: { ru: "Конструктор «Волшебный Замок»", kz: "Конструктор «Сиқырлы Қамал»" }, desc: { ru: "540 ярких деталей для постройки сказочного замка с башнями, драконом и рыцарями.", kz: "Мұнаралары, айдаһары және рыцарьлары бар ертегі қамалын салуға арналған 540 бөлшек." } },
+      { id: 5, category: "plush", age: "0+", badge: "TOP", price: 7500, oldPrice: null, image: "🦖", name: { ru: "Плюшевый Динозаврик «Рекс»", kz: "Жұмсақ Динозавр «Рекс»" }, desc: { ru: "Мягкий зеленый динозавр, с которым так уютно засыпать. Можно стирать в машинке.", kz: "Бірге ұйықтауға өте ыңғайлы жұмсақ жасыл динозавр. Кір жуғыш машинада жууға болады." } },
+      { id: 6, category: "dolls", age: "3+", badge: "NEW", price: 12800, oldPrice: 15000, image: "🧚", name: { ru: "Кукла-Фея «Звёздочка»", kz: "Пері-Қуыршақ «Жұлдызша»" }, desc: { ru: "Кукла с мерцающими крыльями, расческой и набором заколок для создания причесок.", kz: "Жарқыраған қанаттары, тарағы және шаш үлгісін жасауға арналған қыстырғыштары бар қуыршақ." } },
+      { id: 7, category: "constructors", age: "4+", badge: "ХИТ", price: 13500, oldPrice: null, image: "🧲", name: { ru: "Магнитный конструктор «Космос»", kz: "Магнитті конструктор «Ғарыш»" }, desc: { ru: "68 прозрачных магнитных деталей для сборки ракет, куполов и геометрических фигур.", kz: "Зымырандар мен геометриялық пішіндерді құрастыруға арналған 68 магнитті бөлшек." } },
+      { id: 8, category: "cars", age: "2+", badge: "", price: 9800, oldPrice: 11500, image: "🚒", name: { ru: "Пожарная машина со звуком", kz: "Дыбысты өрт сөндіру көлігі" }, desc: { ru: "Выдвижная лестница, мигалки и реалистичная сирена. Прочный безопасный пластик.", kz: "Жылжымалы сатысы, жыпылықтайтын шамдары және сиренасы бар. Берік қауіпсіз пластик." } },
+      { id: 9, category: "plush", age: "1+", badge: "", price: 8200, oldPrice: null, image: "🧸", name: { ru: "Мишка в вязаном свитере", kz: "Тоқылған жемпір киген Қонжық" }, desc: { ru: "Классический плюшевый медвежонок в уютном свитере. Идеальный подарок на день рождения.", kz: "Жылы жемпір киген классикалық жұмсақ қонжық. Туған күнге тамаша сыйлық." } },
+      { id: 10, category: "robots", age: "6+", badge: "ХИТ", price: 21000, oldPrice: 24900, image: "🦾", name: { ru: "Робот-Трансформер «Оптимус»", kz: "Робот-Трансформер «Оптимус»" }, desc: { ru: "За 6 движений превращается из мощного грузовика в космического защитника.", kz: "6 қимылмен қуатты жүк көлігінен ғарыш қорғаушысына айналады." } },
+      { id: 11, category: "dolls", age: "3+", badge: "", price: 15400, oldPrice: null, image: "🏠", name: { ru: "Кукольный домик с мебелью", kz: "Жиһазы бар қуыршақ үйі" }, desc: { ru: "Двухэтажный домик с миниатюрной кроватью, столиком и подсветкой комнат.", kz: "Кішкентай кереуеті, үстелі және бөлме жарығы бар екі қабатты үйшік." } },
+      { id: 12, category: "cars", age: "3+", badge: "NEW", price: 11900, oldPrice: 13900, image: "🚂", name: { ru: "Железная дорога «Экспресс»", kz: "Темір жол «Экспресс»" }, desc: { ru: "Локомотив с вагонами, пускает безопасный пар и светится в темноте. Длина пути 3.2 метра.", kz: "Вагондары бар локомотив, қауіпсіз бу шығарады және қараңғыда жанады. Жол ұзындығы 3.2 метр." } },
+      { id: 13, category: "constructors", age: "3+", badge: "", price: 8900, oldPrice: null, image: "🧱", name: { ru: "Крупные блоки «Строитель» (120 шт)", kz: "Ірі текшелер «Құрылысшы» (120 дана)" }, desc: { ru: "Крупные безопасные детали в удобной сумке на молнии для самых маленьких инженеров.", kz: "Ең кішкентай инженерлерге арналған ыңғайлы сөмкедегі ірі қауіпсіз бөлшектер." } },
+      { id: 14, category: "plush", age: "1+", badge: "ХИТ", price: 6900, oldPrice: 8500, image: "🐰", name: { ru: "Зайка «Длинные ушки»", kz: "Қоян «Ұзын құлақ»" }, desc: { ru: "Невероятно мягкий кролик с бархатными лапками. Любимая игрушка малышей.", kz: "Барқыт табандары бар өте жұмсақ қоян. Балалардың сүйікті ойыншығы." } },
+      { id: 15, category: "robots", age: "4+", badge: "", price: 13900, oldPrice: null, image: "🐶", name: { ru: "Интерактивный Щенок «Робо-Пёс»", kz: "Интерактивті Күшік «Робо-Ит»" }, desc: { ru: "Выполняет команды, лает, виляет хвостиком и поет веселые песенки.", kz: "Бұйрықтарды орындайды, үреді, құйрығын бұлғаңдатады және көңілді әндер айтады." } },
+      { id: 16, category: "dolls", age: "4+", badge: "NEW", price: 11200, oldPrice: 13000, image: "🧜‍♀️", name: { ru: "Русалочка «Аквамарин»", kz: "Су перісі «Аквамарин»" }, desc: { ru: "Хвост меняет цвет в теплой воде! Отличная игрушка для веселого купания.", kz: "Жылы суда құйрығының түсін өзгертеді! Көңілді шомылуға арналған тамаша ойыншық." } },
+      { id: 17, category: "cars", age: "4+", badge: "", price: 16500, oldPrice: 19000, image: "🚁", name: { ru: "Вертолет на пульте управления", kz: "Пультпен басқарылатын тікұшақ" }, desc: { ru: "Встроенный гироскоп для плавного полета дома и на улице, защита лопастей.", kz: "Үйде және далада бірқалыпты ұшуға арналған гироскопы және қалақ қорғанысы бар." } },
+      { id: 18, category: "constructors", age: "7+", badge: "TOP", price: 19800, oldPrice: null, image: "🚀", name: { ru: "Шаттл «Марс-Эксплорер»", kz: "Шаттл «Марс-Эксплорер»" }, desc: { ru: "Детализированный космический корабль с открывающимся отсеком, луноходом и 2 космонавтами.", kz: "Ашылатын бөлігі, ай жүргіш көлігі және 2 ғарышкері бар ғарыш кемесі." } },
+      { id: 19, category: "plush", age: "0+", badge: "", price: 7800, oldPrice: 9200, image: "🥑", name: { ru: "Плюшевое Авокадо-Подушка", kz: "Жұмсақ Авокадо-Жастық" }, desc: { ru: "Большая мягкая подушка-обнимашка 50 см для детской комнаты и поездок в авто.", kz: "Балалар бөлмесіне және көлікте саяхаттауға арналған үлкен 50 см жұмсақ жастық." } },
+      { id: 20, category: "robots", age: "5+", badge: "ХИТ", price: 15900, oldPrice: 18500, image: "🛸", name: { ru: "Летающий спиннер-НЛО", kz: "Ұшатын спиннер-НЛО" }, desc: { ru: "Светящийся шар-бумеранг, который парит в воздухе и возвращается прямо в ладонь!", kz: "Ауада қалықтап, алақанға қайта оралатын жарқыраған бумеранг-шар!" } }
+    ];
+
+    // ==========================================
+    // 3. СЛОВАРЬ ПЕРЕВОДОВ (RU / KZ)
+    // ==========================================
+    const I18N = {
+      ru: {
+        tagline: "3D Мир Игрушек",
+        musicBtn: "Музыка",
+        adminBtn: "Админ",
+        cart: "Корзина",
+        heroBadge: "Новая коллекция 3D игрушек",
+        heroTitle: "Остров добрых игрушек для яркого детства!",
+        heroSubtitle: "Плюшевые друзья, умные роботы, конструкторы и машинки. Нажимай на персонажей, лопай пузыри и выбирай лучший подарок!",
+        btnCatalog: "Смотреть игрушки",
+        btnMagic: "Магия игрушек!",
+        islDino: "Дино-парк",
+        islPlush: "Плюш",
+        islRobots: "Роботы",
+        clawTitle: "Волшебный Кран-сюрприз",
+        clawSub: "Поймай промокод на скидку 10%!",
+        clawBtn: "Поймать!",
+        catalogTitle: "Каталог игрушек",
+        searchPlaceholder: "Поиск игрушки...",
+        backToCatalog: "Назад в каталог",
+        cartTitle: "Ваша корзина",
+        applyBtn: "ОК",
+        totalLabel: "Итого:",
+        orderWaBtn: "Оформить заказ в WhatsApp",
+        navHome: "Главная",
+        addToCart: "В корзину",
+        inStock: "В наличии",
+        giftWrap: "Добавить бесплатную подарочную упаковку 🎁",
+        buyOneClick: "Быстрый заказ в WhatsApp",
+        emptyCart: "Корзина пока пуста 🧸",
+        cats: {
+          all: "Все игрушки",
+          plush: "Плюшевые",
+          robots: "Роботы",
+          cars: "Машинки",
+          constructors: "Конструкторы",
+          dolls: "Куклы"
+        }
+      },
+      kz: {
+        tagline: "3D Ойыншықтар Әлемі",
+        musicBtn: "Музыка",
+        adminBtn: "Админ",
+        cart: "Себет",
+        heroBadge: "3D ойыншықтардың жаңа топтамасы",
+        heroTitle: "Жарқын балалық шаққа арналған мейірімді ойыншықтар аралы!",
+        heroSubtitle: "Жұмсақ достар, ақылды роботтар, конструкторлар мен көліктер. Кейіпкерлерді бас, көпіршіктерді жар және ең жақсы сыйлықты таңда!",
+        btnCatalog: "Ойыншықтарды көру",
+        btnMagic: "Ойыншық сиқыры!",
+        islDino: "Дино-саябақ",
+        islPlush: "Жұмсақ",
+        islRobots: "Роботтар",
+        clawTitle: "Сиқырлы Кран-тосынсый",
+        clawSub: "10% жеңілдік промокодын ұстап ал!",
+        clawBtn: "Ұстау!",
+        catalogTitle: "Ойыншықтар каталогы",
+        searchPlaceholder: "Ойыншық іздеу...",
+        backToCatalog: "Каталогқа оралу",
+        cartTitle: "Сіздің себетіңіз",
+        applyBtn: "ОК",
+        totalLabel: "Барлығы:",
+        orderWaBtn: "WhatsApp арқылы тапсырыс беру",
+        navHome: "Басты бет",
+        addToCart: "Себетке салу",
+        inStock: "Қоймада бар",
+        giftWrap: "Тегін сыйлық қаптамасын қосу 🎁",
+        buyOneClick: "WhatsApp-та жылдам тапсырыс",
+        emptyCart: "Себет әзірге бос 🧸",
+        cats: {
+          all: "Барлық ойыншықтар",
+          plush: "Жұмсақ ойыншықтар",
+          robots: "Роботтар",
+          cars: "Көліктер",
+          constructors: "Конструкторлар",
+          dolls: "Қуыршақтар"
+        }
+      }
+    };
+
+    // ==========================================
+    // 4. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+    // ==========================================
+    let state = {
+      lang: "ru",
+      sound: true,
+      category: "all",
+      mobileCols: 2,
+      products: [...DEFAULT_PRODUCTS],
+      cart: [],
+      discount: 0,
+      selectedProductId: null,
+      scrollPos: 0,
+      adminPassword: ""
+    };
+
+    // ==========================================
+    // 5. ИНИЦИАЛИЗАЦИЯ И ЗАГРУЗКА ИЗ CLOUDFLARE KV
+    // ==========================================
+    async function initApp() {
+      // Настройка соцсетей
+      const waLink = `https://wa.me/${SHOP_CONFIG.whatsappPhone}?text=${encodeURIComponent("Здравствуйте! Пишу с сайта Kid's Shop 🧸")}`;
+      document.getElementById("headerWa").href = waLink;
+      document.getElementById("mobWa").href = waLink;
+      document.getElementById("headerIg").href = SHOP_CONFIG.instagramUrl;
+      document.getElementById("mobIg").href = SHOP_CONFIG.instagramUrl;
+
+      // Пробуем загрузить товары из серверного API (/api/products)
+      try {
+        const res = await fetch("/api/products");
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.products) && data.products.length > 0) {
+            state.products = data.products;
+            document.getElementById("storageModeBadge").textContent = "🟢 Синхронизировано с Cloudflare KV";
+          } else {
+            document.getElementById("storageModeBadge").textContent = "🟡 KV пуст (показан стартовый каталог)";
+          }
+        }
+      } catch (e) {
+        // Локальный предпросмотр без бэкенда — берем из localStorage если есть
+        const localSaved = localStorage.getItem("kids_shop_products");
+        if (localSaved) {
+          try { state.products = JSON.parse(localSaved); } catch (_) {}
+        }
+        document.getElementById("storageModeBadge").textContent = "🟠 Локальный режим (загрузите на Cloudflare Pages)";
+      }
+
+      renderCategories();
+      renderCatalog();
+      updateCartUI();
+      startBubbles();
+    }
+
+    // ==========================================
+    // 6. ЗВУКОВЫЕ ЭФФЕКТЫ (WEB AUDIO API)
+    // ==========================================
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playPopSound(freq = 520) {
+      if (!state.sound) return;
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.8, audioCtx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.14);
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      document.getElementById("soundBtn").textContent = state.sound ? "🔊" : "🔇";
+      showToast(state.sound ? "Звук включён 🔊" : "Звук выключен 🔇");
+    }
+
+
+    // ==========================================
+    // 6B. ВЕСЁЛАЯ ДЕТСКАЯ ФОНОВАЯ МЕЛОДИЯ (WEB AUDIO MUSIC BOX)
+    // ==========================================
+    let musicPlaying = false;
+    let musicTimer = null;
+    let noteStep = 0;
+
+    // Добрая детская мелодия в стиле музыкальной шкатулки / маримбы (частоты в Гц)
+    const KIDS_MELODY = [
+      523.25, 659.25, 783.99, 659.25, // C5 E5 G5 E5
+      587.33, 698.46, 880.00, 698.46, // D5 F5 A5 F5
+      523.25, 659.25, 783.99, 1046.50,// C5 E5 G5 C6
+      987.77, 783.99, 659.25, 587.33, // B5 G5 E5 D5
+      523.25, 523.25, 659.25, 783.99, // C5 C5 E5 G5
+      880.00, 783.99, 659.25, 523.25  // A5 G5 E5 C5
+    ];
+
+    function playMusicNote(freq) {
+      if (!musicPlaying) return;
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+
+      // Основной колокольчик (triangle + sine)
+      const osc = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+
+      overtone.type = "sine";
+      overtone.frequency.setValueAtTime(freq * 2, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
+
+      osc.connect(gain);
+      overtone.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + 0.35);
+      overtone.stop(now + 0.35);
+    }
+
+    function toggleMusic() {
+      musicPlaying = !musicPlaying;
+      const btn = document.getElementById("musicBtn");
+      const icon = document.getElementById("musicIcon");
+      if (musicPlaying) {
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        btn.classList.remove("bg-amber-300");
+        btn.classList.add("bg-pink-500", "text-white", "animate-pulse");
+        icon.textContent = "🎶";
+        showToast(state.lang === "ru" ? "🎶 Детская мелодия играет!" : "🎶 Балалар әуені қосылды!");
+        noteStep = 0;
+        playMusicNote(KIDS_MELODY[noteStep++ % KIDS_MELODY.length]);
+        musicTimer = setInterval(() => {
+          playMusicNote(KIDS_MELODY[noteStep++ % KIDS_MELODY.length]);
+        }, 340);
+      } else {
+        clearInterval(musicTimer);
+        btn.classList.remove("bg-pink-500", "text-white", "animate-pulse");
+        btn.classList.add("bg-amber-300");
+        icon.textContent = "🎵";
+        showToast(state.lang === "ru" ? "Музыка на паузе 🎵" : "Музыка тоқтатылды 🎵");
+      }
+    }
+
+    function bearClicked(e) {
+      e.stopPropagation();
+      playPopSound(740);
+      triggerMagicConfetti();
+      // Выпускаем музыкальные нотки из мишки
+      const notes = ["🎵", "🎶", "💛", "⭐"];
+      for (let i = 0; i < 5; i++) {
+        const n = document.createElement("span");
+        n.className = "music-note-particle";
+        n.textContent = notes[i % notes.length];
+        n.style.left = (e.clientX + (Math.random() * 50 - 25)) + "px";
+        n.style.top = (e.clientY - 10) + "px";
+        document.body.appendChild(n);
+        setTimeout(() => n.remove(), 1450);
+      }
+      showToast(state.lang === "ru"
+        ? "🧸 Мишка Топтыжка передаёт привет и дарит скидку KIDS10!"
+        : "🧸 Қонжық сәлем жолдайды және KIDS10 жеңілдігін сыйлайды!");
+    }
+
+    // ==========================================
+    // 7. ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА (RU / KZ)
+    // ==========================================
+    function setLang(lang) {
+      state.lang = lang;
+      document.getElementById("langRu").className = lang === "ru"
+        ? "px-2.5 py-1 rounded-full bg-white text-violet-700 shadow-sm transition"
+        : "px-2.5 py-1 rounded-full text-indigo-500 hover:text-violet-700 transition";
+      document.getElementById("langKz").className = lang === "kz"
+        ? "px-2.5 py-1 rounded-full bg-white text-violet-700 shadow-sm transition"
+        : "px-2.5 py-1 rounded-full text-indigo-500 hover:text-violet-700 transition";
+
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("searchInput").placeholder = dict.searchPlaceholder;
+
+      renderCategories();
+      renderCatalog();
+      updateCartUI();
+      if (state.selectedProductId) {
+        openProductPage(state.selectedProductId, false);
+      }
+    }
+
+    // ==========================================
+    // 8. РЕНДЕР КАТЕГОРИЙ И ВИТРИНЫ
+    // ==========================================
+    function renderCategories() {
+      const cats = I18N[state.lang].cats;
+      const icons = { all: "🌈", plush: "🧸", robots: "🤖", cars: "🏎️", constructors: "🏰", dolls: "🧚" };
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = Object.keys(cats).map(key => {
+        const active = state.category === key;
+        return `
+          <button onclick="selectCategory('${key}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap transition flex items-center gap-1.5 ${
+              active
+                ? "bg-violet-600 text-white shadow-md scale-105"
+                : "bg-white/90 text-indigo-900 hover:bg-white border border-indigo-100"
+            }">
+            <span>${icons[key] || "✨"}</span>
+            <span>${cats[key]}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      playPopSound(440);
+      state.category = cat;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function toggleMobileGrid() {
+      state.mobileCols = state.mobileCols === 2 ? 1 : 2;
+      const grid = document.getElementById("productsGrid");
+      const btn = document.getElementById("gridToggleBtn");
+      if (state.mobileCols === 1) {
+        grid.classList.remove("grid-cols-2");
+        grid.classList.add("grid-cols-1");
+        btn.textContent = "1 крупно";
+      } else {
+        grid.classList.remove("grid-cols-1");
+        grid.classList.add("grid-cols-2");
+        btn.textContent = "2 в ряд";
+      }
+    }
+
+    function renderMedia(imageStr, sizeClass = "text-6xl sm:text-7xl") {
+      if (imageStr && (imageStr.startsWith("http") || imageStr.startsWith("data:image"))) {
+        return `<img src="${imageStr}" alt="Toy" class="w-full h-32 sm:h-40 object-contain rounded-2xl mx-auto" />`;
+      }
+      return `<div class="${sizeClass} select-none group-hover:scale-110 transition-transform duration-300">${imageStr || "🧸"}</div>`;
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const dict = I18N[state.lang];
+      const filtered = state.products.filter(p => {
+        const matchCat = state.category === "all" || p.category === state.category;
+        const title = (p.name[state.lang] || p.name.ru || "").toLowerCase();
+        const matchSearch = !q || title.includes(q);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById("catalogCounter").textContent =
+        state.lang === "ru" ? `Найдено товаров: ${filtered.length}` : `Табылған тауарлар: ${filtered.length}`;
+
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = filtered.map(p => {
+        const title = p.name[state.lang] || p.name.ru;
+        const catName = dict.cats[p.category] || "";
+        return `
+          <article class="clay-card p-3 sm:p-4 flex flex-col justify-between group cursor-pointer" onclick="openProductPage(${p.id})">
+            <div>
+              <!-- Top Badges -->
+              <div class="flex items-center justify-between gap-1 mb-2">
+                ${p.badge ? `<span class="px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-black uppercase">${p.badge}</span>` : `<span></span>`}
+                <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-extrabold">${p.age || "3+"}</span>
+              </div>
+
+              <!-- Image Box -->
+              <div class="h-32 sm:h-40 rounded-2xl bg-gradient-to-b from-indigo-50/80 to-purple-50/80 flex items-center justify-center mb-3 p-2 overflow-hidden">
+                ${renderMedia(p.image)}
+              </div>
+
+              <div class="text-[10px] sm:text-xs font-extrabold text-violet-500 mb-0.5">${catName}</div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-indigo-950 leading-snug line-clamp-2 mb-2 break-words">
+                ${title}
+              </h3>
+            </div>
+
+            <!-- Price & Add Button -->
+            <div class="pt-2 border-t border-indigo-50 flex items-center justify-between gap-1.5">
+              <div>
+                ${p.oldPrice ? `<div class="text-[10px] sm:text-xs text-slate-400 line-through font-bold">${p.oldPrice.toLocaleString()} ${SHOP_CONFIG.currency}</div>` : ""}
+                <div class="text-sm sm:text-lg font-black text-indigo-950">${Number(p.price).toLocaleString()} ${SHOP_CONFIG.currency}</div>
+              </div>
+              <button onclick="event.stopPropagation(); addToCart(${p.id})"
+                class="clay-btn px-3 sm:px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold flex items-center gap-1">
+                <span>+</span>
+                <span class="hidden sm:inline">${dict.addToCart}</span>
+                <span class="sm:hidden">🛒</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ==========================================
+    // 9. СТРАНИЦА ТОВАРА (БЕЗ ОШИБОК HISTORY API)
+    // ==========================================
+    function openProductPage(id, saveScroll = true) {
+      const product = state.products.find(p => p.id === id);
+      if (!product) return;
+      playPopSound(600);
+
+      if (saveScroll) {
+        state.scrollPos = window.scrollY;
+      }
+      state.selectedProductId = id;
+
+      const dict = I18N[state.lang];
+      const title = product.name[state.lang] || product.name.ru;
+      const desc = product.desc[state.lang] || product.desc.ru;
+      const catName = dict.cats[product.category] || "";
+
+      const mediaHtml = (product.image && (product.image.startsWith("http") || product.image.startsWith("data:image")))
+        ? `<img src="${product.image}" alt="${title}" class="w-full max-h-72 object-contain rounded-3xl" />`
+        : `<div class="text-8xl sm:text-9xl animate-float select-none">${product.image || "🧸"}</div>`;
+
+      document.getElementById("productDetailContent").innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-center">
+          <div class="rounded-3xl bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 p-6 sm:p-10 flex items-center justify-center min-h-[240px] sm:min-h-[320px] border border-white shadow-inner">
+            ${mediaHtml}
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-extrabold">${catName}</span>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">${product.age || "3+"}</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">✅ ${dict.inStock}</span>
+            </div>
+
+            <h1 class="font-display text-2xl sm:text-4xl font-bold text-indigo-950 leading-tight break-words">
+              ${title}
+            </h1>
+
+            <p class="text-sm sm:text-base text-indigo-900/80 font-semibold leading-relaxed">
+              ${desc}
+            </p>
+
+            <!-- Gift Wrap Option -->
+            <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-pink-50/80 border border-pink-200 cursor-pointer">
+              <input id="detailGiftWrap" type="checkbox" checked class="w-5 h-5 accent-pink-500 rounded" />
+              <span class="text-xs sm:text-sm font-extrabold text-pink-900">${dict.giftWrap}</span>
+            </label>
+
+            <div class="pt-2">
+              ${product.oldPrice ? `<div class="text-sm text-slate-400 line-through font-bold">${product.oldPrice.toLocaleString()} ${SHOP_CONFIG.currency}</div>` : ""}
+              <div class="text-3xl sm:text-4xl font-black text-violet-700">${Number(product.price).toLocaleString()} ${SHOP_CONFIG.currency}</div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button onclick="addToCart(${product.id}, document.getElementById('detailGiftWrap').checked)"
+                class="flex-1 clay-btn py-3.5 px-6 bg-violet-600 hover:bg-violet-700 text-white font-black text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>🛒</span>
+                <span>${dict.addToCart}</span>
+              </button>
+              <button onclick="quickOrderSingle(${product.id})"
+                class="flex-1 clay-btn py-3.5 px-6 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>💬</span>
+                <span>${dict.buyOneClick}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("catalogView").classList.add("hidden");
+      document.getElementById("productDetailView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      playPopSound(400);
+      state.selectedProductId = null;
+      document.getElementById("productDetailView").classList.add("hidden");
+      document.getElementById("catalogView").classList.remove("hidden");
+      window.scrollTo({ top: state.scrollPos || 0, behavior: "smooth" });
+    }
+
+    function scrollToCatalog() {
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // ==========================================
+    // 10. КОРЗИНА И WHATSAPP ЗАКАЗ
+    // ==========================================
+    function addToCart(id, giftWrap = false) {
+      const product = state.products.find(p => p.id === id);
+      if (!product) return;
+      playPopSound(680);
+
+      const existing = state.cart.find(item => item.id === id && item.giftWrap === giftWrap);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id, qty: 1, giftWrap });
+      }
+      updateCartUI();
+      showToast(state.lang === "ru" ? "Добавлено в корзину! 🛒" : "Себетке қосылды! 🛒");
+    }
+
+    function changeCartQty(index, delta) {
+      playPopSound(500);
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById("cartOverlay");
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const status = document.getElementById("promoStatus");
+      if (code === "KIDS10") {
+        state.discount = 0.10;
+        status.textContent = state.lang === "ru" ? "🎉 Промокод KIDS10 применён (-10%)" : "🎉 KIDS10 промокоды қолданылды (-10%)";
+        status.classList.remove("hidden");
+        playPopSound(750);
+        updateCartUI();
+      } else {
+        showToast(state.lang === "ru" ? "Неверный промокод" : "Промокод қате");
+      }
+    }
+
+    function updateCartUI() {
+      const totalCount = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cartBadge").textContent = totalCount;
+      document.getElementById("mobCartBadge").textContent = totalCount;
+
+      const list = document.getElementById("cartItemsList");
+      if (state.cart.length === 0) {
+        list.innerHTML = `<div class="text-center py-16 text-indigo-400 font-extrabold text-base">${I18N[state.lang].emptyCart}</div>`;
+        document.getElementById("cartTotalSum").textContent = `0 ${SHOP_CONFIG.currency}`;
+        return;
+      }
+
+      let rawSum = 0;
+      list.innerHTML = state.cart.map((item, idx) => {
+        const p = state.products.find(x => x.id === item.id);
+        if (!p) return "";
+        const title = p.name[state.lang] || p.name.ru;
+        rawSum += p.price * item.qty;
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-indigo-50/60 border border-indigo-100">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="text-3xl shrink-0">${p.image && p.image.startsWith("http") ? "🎁" : p.image}</div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-xs sm:text-sm text-indigo-950 truncate">${title}</div>
+                ${item.giftWrap ? `<div class="text-[10px] font-bold text-pink-600">🎁 Подарочная упаковка</div>` : ""}
+                <div class="text-xs font-black text-violet-700">${(p.price * item.qty).toLocaleString()} ${SHOP_CONFIG.currency}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-white font-black text-indigo-900 shadow-sm">-</button>
+              <span class="w-5 text-center text-xs font-black">${item.qty}</span>
+              <button onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-violet-600 text-white font-black shadow-sm">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const finalSum = Math.round(rawSum * (1 - state.discount));
+      document.getElementById("cartTotalSum").textContent = `${finalSum.toLocaleString()} ${SHOP_CONFIG.currency}`;
+    }
+
+    function checkoutWhatsApp() {
+      if (state.cart.length === 0) return;
+      let lines = [state.lang === "ru" ? "🧸 Новый заказ из Kid's Shop:" : "🧸 Kid's Shop жаңа тапсырыс:"];
+      let rawSum = 0;
+      state.cart.forEach((item, i) => {
+        const p = state.products.find(x => x.id === item.id);
+        if (!p) return;
+        const title = p.name[state.lang] || p.name.ru;
+        const gift = item.giftWrap ? " (+ 🎁 упаковка)" : "";
+        lines.push(`${i + 1}. ${title}${gift} × ${item.qty} = ${(p.price * item.qty).toLocaleString()} ${SHOP_CONFIG.currency}`);
+        rawSum += p.price * item.qty;
+      });
+      const finalSum = Math.round(rawSum * (1 - state.discount));
+      if (state.discount > 0) lines.push("🎟 Промокод KIDS10 (-10%)");
+      lines.push(`💰 Итого: ${finalSum.toLocaleString()} ${SHOP_CONFIG.currency}`);
+
+      const url = `https://wa.me/${SHOP_CONFIG.whatsappPhone}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    function quickOrderSingle(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const title = p.name[state.lang] || p.name.ru;
+      const gift = document.getElementById("detailGiftWrap")?.checked ? " (с подарочной упаковкой 🎁)" : "";
+      const msg = `Здравствуйте! Хочу заказать в Kid's Shop: ${title}${gift} — ${p.price.toLocaleString()} ${SHOP_CONFIG.currency}`;
+      window.open(`https://wa.me/${SHOP_CONFIG.whatsappPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    // ==========================================
+    // 11. ИНТЕРАКТИВНЫЕ АНИМАЦИИ НА ГЛАВНОЙ
+    // ==========================================
+    function pokeCharacter(el, phrase) {
+      playPopSound(650);
+      el.classList.add("scale-110");
+      setTimeout(() => el.classList.remove("scale-110"), 250);
+      showToast(phrase);
+    }
+
+    function playClawGame() {
+      playPopSound(720);
+      triggerMagicConfetti();
+      showToast("🎉 Ура! Вы поймали промокод KIDS10 на скидку 10%!");
+    }
+
+    function triggerMagicConfetti() {
+      playPopSound(580);
+      const emojis = ["🧸", "🦄", "🚀", "⭐", "🎈", "🎁", "✨", "🦖"];
+      for (let i = 0; i < 22; i++) {
+        const span = document.createElement("span");
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.position = "fixed";
+        span.style.left = Math.random() * 95 + "vw";
+        span.style.top = "-30px";
+        span.style.fontSize = (20 + Math.random() * 18) + "px";
+        span.style.zIndex = "9999";
+        span.style.pointerEvents = "none";
+        span.style.transition = `transform ${1.5 + Math.random()}s ease-in, opacity 1.8s ease`;
+        document.body.appendChild(span);
+        requestAnimationFrame(() => {
+          span.style.transform = `translateY(105vh) rotate(${Math.random() * 540}deg)`;
+          span.style.opacity = "0";
+        });
+        setTimeout(() => span.remove(), 2200);
+      }
+    }
+
+    function startBubbles() {
+      const hero = document.getElementById("heroScene");
+      setInterval(() => {
+        if (!hero || document.getElementById("catalogView").classList.contains("hidden")) return;
+        const b = document.createElement("div");
+        const size = 24 + Math.random() * 28;
+        b.className = "soap-bubble";
+        b.style.width = size + "px";
+        b.style.height = size + "px";
+        b.style.left = (5 + Math.random() * 90) + "%";
+        b.style.bottom = "-40px";
+        b.style.animationDuration = (4 + Math.random() * 3) + "s";
+        b.onclick = (e) => {
+          e.stopPropagation();
+          playPopSound(820);
+          b.remove();
+        };
+        hero.appendChild(b);
+        setTimeout(() => b.remove(), 7000);
+      }, 1400);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastText").textContent = msg;
+      box.classList.remove("opacity-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("opacity-0"), 2600);
+    }
+
+    // ==========================================
+    // 12. АДМИН-ПАНЕЛЬ (ДОБАВЛЕНИЕ, РЕДАКТИРОВАНИЕ, ФОТО, СОХРАНЕНИЕ В KV)
+    // ==========================================
+    function openAdminModal() {
+      const modal = document.getElementById("adminModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (state.adminPassword) {
+        showAdminDashboard();
+      }
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById("adminModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function verifyAdminLogin() {
+      const pass = document.getElementById("adminPasswordInput").value;
+      const errEl = document.getElementById("adminLoginError");
+      errEl.classList.add("hidden");
+
+      try {
+        const res = await fetch("/api/auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pass })
+        });
+        if (res.ok) {
+          state.adminPassword = pass;
+          showAdminDashboard();
+          return;
+        } else {
+          errEl.textContent = "❌ Неверный пароль администратора";
+          errEl.classList.remove("hidden");
+          return;
+        }
+      } catch (_) {
+        // Fallback если открыто локально без Cloudflare Functions
+        if (pass === "admin123") {
+          state.adminPassword = pass;
+          showAdminDashboard();
+        } else {
+          errEl.textContent = "❌ Неверный пароль (локальный пароль: admin123)";
+          errEl.classList.remove("hidden");
+        }
+      }
+    }
+
+    function showAdminDashboard() {
+      document.getElementById("adminLoginScreen").classList.add("hidden");
+      document.getElementById("adminDashboardScreen").classList.remove("hidden");
+      renderAdminProducts();
+    }
+
+    function renderAdminProducts() {
+      document.getElementById("adminTotalCount").textContent = state.products.length;
+      const container = document.getElementById("adminProductsList");
+      container.innerHTML = state.products.map(p => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200 bg-white hover:border-violet-300 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-2xl shrink-0 overflow-hidden">
+              ${p.image && (p.image.startsWith("http") || p.image.startsWith("data:image"))
+                ? `<img src="${p.image}" class="w-full h-full object-cover" />`
+                : (p.image || "🧸")}
+            </div>
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm text-slate-900 truncate">${p.name.ru}</div>
+              <div class="text-xs text-slate-500 truncate">${p.name.kz || ""}</div>
+              <div class="text-xs font-black text-violet-700 mt-0.5">${Number(p.price).toLocaleString()} ${SHOP_CONFIG.currency}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="openProductForm(${p.id})" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold">
+              ✏️ Изменить
+            </button>
+            <button onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-extrabold">
+              🗑️ Удалить
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openProductForm(id = null) {
+      const box = document.getElementById("adminProductFormBox");
+      box.classList.remove("hidden");
+      if (id) {
+        const p = state.products.find(x => x.id === id);
+        document.getElementById("adminFormTitle").textContent = "Редактировать товар #" + id;
+        document.getElementById("editProductId").value = id;
+        document.getElementById("fNameRu").value = p.name.ru || "";
+        document.getElementById("fNameKz").value = p.name.kz || "";
+        document.getElementById("fPrice").value = p.price || "";
+        document.getElementById("fOldPrice").value = p.oldPrice || "";
+        document.getElementById("fCategory").value = p.category || "plush";
+        document.getElementById("fAge").value = p.age || "3+";
+        document.getElementById("fBadge").value = p.badge || "";
+        document.getElementById("fImage").value = p.image || "🧸";
+        document.getElementById("fDescRu").value = p.desc?.ru || "";
+        document.getElementById("fDescKz").value = p.desc?.kz || "";
+      } else {
+        document.getElementById("adminFormTitle").textContent = "Добавить новый товар";
+        document.getElementById("editProductId").value = "";
+        document.getElementById("fNameRu").value = "";
+        document.getElementById("fNameKz").value = "";
+        document.getElementById("fPrice").value = "";
+        document.getElementById("fOldPrice").value = "";
+        document.getElementById("fCategory").value = "plush";
+        document.getElementById("fAge").value = "3+";
+        document.getElementById("fBadge").value = "NEW";
+        document.getElementById("fImage").value = "🧸";
+        document.getElementById("fDescRu").value = "";
+        document.getElementById("fDescKz").value = "";
+      }
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeProductForm() {
+      document.getElementById("adminProductFormBox").classList.add("hidden");
+    }
+
+    // Сжатие загруженного с телефона/ПК изображения в DataURL
+    function handleAdminImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxSide = 480;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          document.getElementById("fImage").value = canvas.toDataURL("image/webp", 0.8);
+          showToast("Фото загружено и сжато! 📸");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProductFromForm() {
+      const editId = document.getElementById("editProductId").value;
+      const nameRu = document.getElementById("fNameRu").value.trim();
+      const nameKz = document.getElementById("fNameKz").value.trim() || nameRu;
+      const price = Number(document.getElementById("fPrice").value);
+      const oldPriceVal = document.getElementById("fOldPrice").value;
+      const oldPrice = oldPriceVal ? Number(oldPriceVal) : null;
+
+      if (!nameRu || !price) {
+        alert("Укажите название и цену товара!");
+        return;
+      }
+
+      const itemObj = {
+        id: editId ? Number(editId) : Date.now(),
+        category: document.getElementById("fCategory").value,
+        age: document.getElementById("fAge").value.trim() || "3+",
+        badge: document.getElementById("fBadge").value.trim(),
+        price,
+        oldPrice,
+        image: document.getElementById("fImage").value.trim() || "🧸",
+        name: { ru: nameRu, kz: nameKz },
+        desc: {
+          ru: document.getElementById("fDescRu").value.trim() || "Качественная детская игрушка из безопасных материалов.",
+          kz: document.getElementById("fDescKz").value.trim() || "Қауіпсіз материалдардан жасалған сапалы балалар ойыншығы."
+        }
+      };
+
+      if (editId) {
+        const idx = state.products.findIndex(x => x.id === Number(editId));
+        if (idx !== -1) state.products[idx] = itemObj;
+      } else {
+        state.products.unshift(itemObj);
+      }
+
+      closeProductForm();
+      renderAdminProducts();
+      renderCatalog();
+      showToast("Товар обновлён в списке! Нажмите «Сохранить на сайт» ☁️");
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("Удалить этот товар?")) return;
+      state.products = state.products.filter(x => x.id !== id);
+      renderAdminProducts();
+      renderCatalog();
+    }
+
+    async function saveAllToCloud() {
+      const btn = document.getElementById("saveCloudBtn");
+      btn.textContent = "⏳ Сохранение...";
+      localStorage.setItem("kids_shop_products", JSON.stringify(state.products));
+
+      try {
+        const res = await fetch("/api/products", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Password": state.adminPassword
+          },
+          body: JSON.stringify({ products: state.products })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast("✅ Успешно сохранено в Cloudflare KV! Все клиенты видят изменения.");
+        } else {
+          alert("Ошибка сервера: " + (data.error || "Не удалось сохранить"));
+        }
+      } catch (e) {
+        showToast("💾 Сохранено локально (подключите KV после загрузки на Cloudflare)");
+      } finally {
+        btn.textContent = "☁️ Сохранить на сайт";
+      }
+    }
+
+    // Старт
+    initApp();
+  </script>
+</body>
+</html>
